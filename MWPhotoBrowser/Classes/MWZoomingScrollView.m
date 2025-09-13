@@ -196,9 +196,10 @@
 }
 
 - (void)showLoadingIndicator {
-    self.zoomScale = 0;
-    self.minimumZoomScale = 0;
-    self.maximumZoomScale = 0;
+    // Use safe, non-zero scales while loading to avoid invalid layout math
+    self.minimumZoomScale = 1;
+    self.maximumZoomScale = 1;
+    self.zoomScale = 1;
     _loadingIndicator.progress = 0;
     _loadingIndicator.hidden = NO;
     [self hideImageFailure];

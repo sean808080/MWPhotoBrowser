@@ -146,7 +146,7 @@
                 }
             });
             
-        } else if ([_photoURL isFileReferenceURL]) {
+        } else if ([_photoURL isFileURL]) {
             
             // Load from local file async
             dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
